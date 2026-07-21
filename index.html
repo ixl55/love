@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=El+Messiri:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #e91e63;
+            --light-pink: #fce4ec;
+            --lavender: #e8d5f5;
+            --white: #ffffff;
+            --soft-pink: #f8bbd0;
+            --dark-pink: #c2185b;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'El Messiri', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #e8d5f5 50%, #fce4ec 75%, #f3e5f5 100%);
+            background-size: 400% 400%;
+            animation: bgShift 20s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* القلب العائم في الخلفية */
+        .bg-hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.15;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.05;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* جزيئات البريق */
+        .sparkles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--pink);
+            animation: sparkleAnim 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+        }
+
+        /* طبقة انفجار القلوب */
+        .explosion-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .explosion-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: heartBurst 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes heartBurst {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            30% {
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--ex), var(--ey)) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* بطاقة Glassmorphism الرئيسية */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 480px;
+            min-height: 340px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1.5px solid var(--glass-border);
+            box-shadow:
+                0 8px 32px var(--glass-shadow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            gap: 28px;
+        }
+
+        /* تأثير توهج حول البطاقة */
+        .main-container::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 34px;
+            padding: 3px;
+            background: linear-gradient(135deg,
+                    rgba(233, 30, 99, 0.3),
+                    rgba(216, 27, 96, 0.1),
+                    rgba(186, 104, 200, 0.3),
+                    rgba(233, 30, 99, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* كل شاشة داخلية */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            width: 100%;
+            text-align: center;
+            animation: fadeSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeSlideOut {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+        }
+
+        .screen.exiting {
+            animation: fadeSlideOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* عنوان السؤال مع الأيقونة */
+        .question-icon {
+            font-size: 64px;
+            animation: gentleBounce 2s ease-in-out infinite;
+            line-height: 1;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-12px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-6px); }
+            85% { transform: translateY(0); }
+        }
+
+        .question-text {
+            font-family: 'El Messiri', 'Cairo', sans-serif;
+            font-size: clamp(22px, 5vw, 30px);
+            font-weight: 700;
+            color: #5d1a3b;
+            line-height: 1.6;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.5px;
+        }
+
+        /* الأزرار */
+        .btn-group {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            font-family: 'El Messiri', 'Cairo', sans-serif;
+            font-size: clamp(16px, 3.5vw, 20px);
+            font-weight: 700;
+            padding: 16px 48px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            position: relative;
+            overflow: hidden;
+            min-width: 120px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* زر نعم */
+        .btn-yes {
+            background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.35);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 28px rgba(233, 30, 99, 0.5);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96);
+            transition: all 0.1s ease;
+        }
+
+        /* زر لا */
+        .btn-no {
+            background: linear-gradient(135deg, #ffffff 0%, #fce4ec 100%);
+            color: #c2185b;
+            border: 2px solid #f8bbd0;
+            box-shadow: 0 4px 15px rgba(194, 24, 91, 0.12);
+        }
+
+        .btn-no:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 24px rgba(194, 24, 91, 0.2);
+        }
+
+        .btn-no:active {
+            transform: scale(0.96);
+            transition: all 0.1s ease;
+        }
+
+        /* الزر الهارب */
+        .btn-runaway {
+            position: relative;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+        }
+
+        .btn-runaway.fleeing {
+            animation: fleePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes fleePop {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            60% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        /* تأثير التموج على الضغط */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* شاشة النتيجة (الصور) */
+        .result-image {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+            animation: fadeScaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeScaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            60% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .result-caption {
+            font-size: 18px;
+            color: #5d1a3b;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeIn 0.6s 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Responsive للموبايل */
+        @media (max-width: 600px) {
+            .main-container {
+                width: 92%;
+                padding: 32px 20px;
+                border-radius: 26px;
+                min-height: 300px;
+                gap: 22px;
+            }
+
+            .btn {
+                padding: 14px 36px;
+                min-width: 100px;
+                font-size: 17px;
+            }
+
+            .btn-group {
+                gap: 16px;
+            }
+
+            .question-icon {
+                font-size: 50px;
+            }
+
+            .question-text {
+                font-size: 22px;
+            }
+
+            .bg-heart {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .main-container {
+                width: 95%;
+                padding: 24px 16px;
+                border-radius: 22px;
+                gap: 18px;
+            }
+
+            .btn {
+                padding: 12px 28px;
+                min-width: 80px;
+                font-size: 15px;
+            }
+
+            .btn-group {
+                gap: 12px;
+            }
+
+            .question-icon {
+                font-size: 40px;
+            }
+
+            .question-text {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- قلوب الخلفية العائمة -->
+    <div class="bg-hearts-container" id="bgHearts"></div>
+
+    <!-- جزيئات البريق -->
+    <div class="sparkles-container" id="sparkles"></div>
+
+    <!-- طبقة انفجار القلوب -->
+    <div class="explosion-layer" id="explosionLayer"></div>
+
+    <!-- البطاقة الرئيسية -->
+    <div class="main-container" id="mainCard">
+
+        <!-- الشاشة الأولى: هل أنتِ زعلانة مني؟ -->
+        <div class="screen active" id="screen1">
+            <div class="question-icon">💖</div>
+            <div class="question-text">هل أنتِ زعلانة مني؟</div>
+            <div class="btn-group">
+                <button class="btn btn-yes btn-runaway" id="btnYes1" type="button">❤️ نعم</button>
+                <button class="btn btn-no" id="btnNo1" type="button">🤍 لا</button>
+            </div>
+        </div>
+
+        <!-- الشاشة الثانية: قبلة على الخد -->
+        <div class="screen" id="screen2">
+            <div class="question-icon">💋</div>
+            <div class="question-text">تريدين قبلة على الخد؟</div>
+            <div class="btn-group">
+                <button class="btn btn-yes" id="btnYes2" type="button">❤️ نعم</button>
+                <button class="btn btn-no btn-runaway" id="btnNo2" type="button">🤍 لا</button>
+            </div>
+        </div>
+
+        <!-- الشاشة الثالثة: قبلة من الشفاه -->
+        <div class="screen" id="screen3">
+            <div class="question-icon">💋</div>
+            <div class="question-text">تريدين قبلة من الشفاه؟</div>
+            <div class="btn-group">
+                <button class="btn btn-yes" id="btnYes3" type="button">❤️ نعم</button>
+                <button class="btn btn-no btn-runaway" id="btnNo3" type="button">🤍 لا</button>
+            </div>
+        </div>
+
+        <!-- الشاشة الرابعة: راح أنزل أكثر للأسفل؟ -->
+        <div class="screen" id="screen4">
+            <div class="question-icon">❤️</div>
+            <div class="question-text">راح أنزل أكثر للأسفل؟</div>
+            <div class="btn-group">
+                <button class="btn btn-yes" id="btnYes4" type="button">❤️ نعم</button>
+                <button class="btn btn-no" id="btnNo4" type="button">🤍 لا</button>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة: الموافقة -->
+        <div class="screen" id="screenResultYes">
+            <div class="question-icon">🥰</div>
+            <div class="question-text">أحبكِ 💕</div>
+            <!-- ضع صورة الموافقة هنا -->
+            <img class="result-image"
+                 src="https://cdn.myanimelist.net/s/common/uploaded_files/1483589715-78566ff0e75a4c8f004df98d994561e4.gif"
+                 alt="موافقة"
+                 loading="lazy"
+                 style="max-width: 100%; height: auto;"
+            >
+            <div class="result-caption">😍💖😘</div>
+        </div>
+
+        <!-- شاشة النتيجة: الرفض -->
+        <div class="screen" id="screenResultNo">
+            <div class="question-icon">💔</div>
+            <div class="question-text">لا تبكي يا قلبي 😢</div>
+            <!-- ضع صورة الرفض هنا -->
+            <img class="result-image"
+                 src="https://pic1.zhimg.com/50/v2-81bbef9e6b994399e0eeca9b07d79f1e_720w.jpg?source=1940ef5c"
+                 alt="رفض"
+                 loading="lazy"
+                 style="max-width: 100%; height: auto;"
+            >
+            <div class="result-caption">بحبك رغم كل شي 💗</div>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ==================== المراجع إلى عناصر DOM ====================
+            const screens = {
+                screen1: document.getElementById('screen1'),
+                screen2: document.getElementById('screen2'),
+                screen3: document.getElementById('screen3'),
+                screen4: document.getElementById('screen4'),
+                resultYes: document.getElementById('screenResultYes'),
+                resultNo: document.getElementById('screenResultNo'),
+            };
+
+            const btnYes1 = document.getElementById('btnYes1');
+            const btnNo1 = document.getElementById('btnNo1');
+            const btnYes2 = document.getElementById('btnYes2');
+            const btnNo2 = document.getElementById('btnNo2');
+            const btnYes3 = document.getElementById('btnYes3');
+            const btnNo3 = document.getElementById('btnNo3');
+            const btnYes4 = document.getElementById('btnYes4');
+            const btnNo4 = document.getElementById('btnNo4');
+
+            const explosionLayer = document.getElementById('explosionLayer');
+            const bgHearts = document.getElementById('bgHearts');
+            const sparklesContainer = document.getElementById('sparkles');
+            const mainCard = document.getElementById('mainCard');
+
+            // ==================== الحالة العامة ====================
+            let currentScreen = 'screen1';
+            let isTransitioning = false;
+
+            // ==================== إنشاء القلوب الخلفية العائمة ====================
+            function createFloatingHearts() {
+                const heartEmojis = ['💖', '💕', '💗', '💝', '💘', '💓', '🩷', '💞', '🤍', '🩵'];
+                const count = window.innerWidth < 600 ? 12 : 20;
+
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'bg-heart';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (8 + Math.random() * 18) + 's';
+                    heart.style.animationDelay = Math.random() * 15 + 's';
+                    heart.style.fontSize = (14 + Math.random() * 30) + 'px';
+                    heart.style.opacity = (0.06 + Math.random() * 0.14);
+                    bgHearts.appendChild(heart);
+                }
+            }
+
+            // ==================== إنشاء جزيئات البريق ====================
+            function createSparkles() {
+                const count = window.innerWidth < 600 ? 20 : 35;
+                for (let i = 0; i < count; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDuration = (1 + Math.random() * 2) + 's';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    sparkle.style.width = (2 + Math.random() * 4) + 'px';
+                    sparkle.style.height = sparkle.style.width;
+                    const colors = ['#e91e63', '#f48fb1', '#ce93d8', '#f8bbd0', '#ba68c8', '#fff'];
+                    sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    sparklesContainer.appendChild(sparkle);
+                }
+            }
+
+            // ==================== تأثير انفجار القلوب ====================
+            function heartExplosion(callback) {
+                const heartEmojis = ['💖', '💕', '💗', '💝', '💘', '💓', '💞', '❤️', '💋', '😍', '✨', '🌟'];
+                const count = 45;
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'explosion-heart';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = centerX + 'px';
+                    heart.style.top = centerY + 'px';
+                    heart.style.fontSize = (20 + Math.random() * 50) + 'px';
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 150 + Math.random() * 350;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    const ex = tx * (1.5 + Math.random());
+                    const ey = ty * (1.5 + Math.random()) + 200;
+
+                    heart.style.setProperty('--tx', tx + 'px');
+                    heart.style.setProperty('--ty', ty + 'px');
+                    heart.style.setProperty('--ex', ex + 'px');
+                    heart.style.setProperty('--ey', ey + 'px');
+                    heart.style.animationDelay = Math.random() * 0.1 + 's';
+
+                    fragment.appendChild(heart);
+                }
+
+                explosionLayer.appendChild(fragment);
+
+                const cleanup = function () {
+                    if (explosionLayer.children.length <= count) {
+                        explosionLayer.innerHTML = '';
+                    }
+                };
+
+                setTimeout(cleanup, 2300);
+
+                if (typeof callback === 'function') {
+                    setTimeout(callback, 1600);
+                }
+            }
+
+            // ==================== انتقال الشاشات ====================
+            function switchScreen(fromId, toId, withExplosion) {
+                if (isTransitioning) return;
+                isTransitioning = true;
+
+                const fromScreen = screens[fromId];
+                const toScreen = screens[toId];
+
+                if (!fromScreen || !toScreen) {
+                    isTransitioning = false;
+                    return;
+                }
+
+                const finish = function () {
+                    fromScreen.classList.remove('active', 'exiting');
+                    toScreen.classList.add('active');
+                    currentScreen = toId;
+
+                    toScreen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    isTransitioning = false;
+                };
+
+                if (withExplosion) {
+                    fromScreen.classList.add('exiting');
+                    heartExplosion(function () {
+                        fromScreen.classList.remove('active', 'exiting');
+                        toScreen.classList.add('active');
+                        currentScreen = toId;
+                        isTransitioning = false;
+                    });
+                } else {
+                    fromScreen.classList.add('exiting');
+
+                    const onAnimEnd = function () {
+                        fromScreen.removeEventListener('animationend', onAnimEnd);
+                        finish();
+                    };
+
+                    fromScreen.addEventListener('animationend', onAnimEnd);
+
+                    setTimeout(function () {
+                        fromScreen.removeEventListener('animationend', onAnimEnd);
+                        finish();
+                    }, 450);
+                }
+            }
+
+            // ==================== منطق الزر الهارب ====================
+            function makeRunaway(button, containerEl) {
+                let fleeTimeout = null;
+
+                const flee = function (e) {
+                    if (e && e.preventDefault) e.preventDefault();
+                    if (e && e.stopPropagation) e.stopPropagation();
+
+                    const rect = containerEl.getBoundingClientRect();
+                    const btnRect = button.getBoundingClientRect();
+
+                    const padding = 30;
+                    const minX = rect.left + padding;
+                    const maxX = rect.right - btnRect.width - padding;
+                    const minY = rect.top + padding;
+                    const maxY = rect.bottom - btnRect.height - padding;
+
+                    const rangeX = Math.max(0, maxX - minX);
+                    const rangeY = Math.max(0, maxY - minY);
+
+                    let randomX, randomY;
+                    let attempts = 0;
+                    const maxAttempts = 15;
+                    const currentLeft = parseFloat(button.style.left) || btnRect.left;
+                    const currentTop = parseFloat(button.style.top) || btnRect.top;
+                    const minDistance = 60;
+
+                    do {
+                        randomX = minX + Math.random() * rangeX;
+                        randomY = minY + Math.random() * rangeY;
+                        attempts++;
+
+                        const dx = randomX - currentLeft;
+                        const dy = randomY - currentTop;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist >= minDistance || attempts >= maxAttempts) break;
+                    } while (true);
+
+                    button.style.position = 'fixed';
+                    button.style.left = randomX + 'px';
+                    button.style.top = randomY + 'px';
+                    button.style.zIndex = '50';
+                    button.style.transition =
+                        'left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1)';
+
+                    button.classList.add('fleeing');
+                    setTimeout(function () {
+                        button.classList.remove('fleeing');
+                    }, 360);
+
+                    if (fleeTimeout) clearTimeout(fleeTimeout);
+                    fleeTimeout = setTimeout(function () {
+                        button.style.transition =
+                            'left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    }, 400);
+                };
+
+                button.addEventListener('mouseenter', flee);
+                button.addEventListener('touchstart', flee, { passive: false });
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    flee(e);
+                });
+            }
+
+            // زر نعم في الشاشة الأولى يهرب
+            makeRunaway(btnYes1, mainCard);
+
+            // زر لا في الشاشة الثانية يهرب
+            makeRunaway(btnNo2, mainCard);
+
+            // زر لا في الشاشة الثالثة يهرب
+            makeRunaway(btnNo3, mainCard);
+
+            // ==================== توصيل الأزرار بالأحداث ====================
+
+            // الشاشة 1: "لا" ← انفجار ← شاشة 2
+            btnNo1.addEventListener('click', function () {
+                if (isTransitioning) return;
+                switchScreen('screen1', 'screen2', true);
+            });
+
+            // الشاشة 2: "نعم" ← شاشة 3
+            btnYes2.addEventListener('click', function () {
+                if (isTransitioning) return;
+                switchScreen('screen2', 'screen3', false);
+            });
+
+            // الشاشة 3: "نعم" ← شاشة 4
+            btnYes3.addEventListener('click', function () {
+                if (isTransitioning) return;
+                switchScreen('screen3', 'screen4', false);
+            });
+
+            // الشاشة 4: "نعم" ← شاشة النتيجة (موافقة)
+            btnYes4.addEventListener('click', function () {
+                if (isTransitioning) return;
+                switchScreen('screen4', 'resultYes', true);
+            });
+
+            // الشاشة 4: "لا" ← شاشة النتيجة (رفض)
+            btnNo4.addEventListener('click', function () {
+                if (isTransitioning) return;
+                switchScreen('screen4', 'resultNo', true);
+            });
+
+            // ==================== إعادة تمركز الأزرار الهاربة عند تغيير حجم النافذة ====================
+            function resetRunawayButtons() {
+                const runawayBtns = [btnYes1, btnNo2, btnNo3];
+                runawayBtns.forEach(function (btn) {
+                    btn.style.position = '';
+                    btn.style.left = '';
+                    btn.style.top = '';
+                    btn.style.zIndex = '';
+                    btn.style.transition = '';
+                });
+            }
+
+            let resizeDebounce = null;
+            window.addEventListener('resize', function () {
+                if (resizeDebounce) clearTimeout(resizeDebounce);
+                resizeDebounce = setTimeout(function () {
+                    resetRunawayButtons();
+                }, 300);
+            });
+
+            // ==================== تهيئة الصفحة ====================
+            function init() {
+                createFloatingHearts();
+                createSparkles();
+
+                screens[currentScreen].classList.add('active');
+            }
+
+            document.addEventListener('DOMContentLoaded', init);
+
+            // إعادة تشغيل الأنيميشن عند الحاجة (للجوال)
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) {
+                    resetRunawayButtons();
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
